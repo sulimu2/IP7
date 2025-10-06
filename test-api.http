@@ -1,0 +1,104 @@
+# Gikyakawa图像识别系统API测试文件
+# 使用REST Client扩展进行测试
+
+@baseUrl = http://localhost:3000/api
+
+### 健康检查
+GET {{baseUrl}}/health
+
+### 获取模型列表
+GET {{baseUrl}}/models
+
+### 创建新模型
+POST {{baseUrl}}/models
+Content-Type: application/json
+
+{
+  "name": "测试模型",
+  "description": "这是一个测试模型",
+  "architecture": "resnet18",
+  "parameters": {
+    "learningRate": 0.001,
+    "batchSize": 32,
+    "epochs": 50
+  }
+}
+
+### 获取模型详情
+GET {{baseUrl}}/models/{{modelId}}
+
+### 开始训练
+POST {{baseUrl}}/training/start
+Content-Type: application/json
+
+{
+  "modelId": "{{modelId}}",
+  "images": [
+    {
+      "path": "/path/to/image1.jpg",
+      "label": "gikyakawa"
+    },
+    {
+      "path": "/path/to/image2.jpg",
+      "label": "gikyakawa"
+    }
+  ],
+  "parameters": {
+    "epochs": 10,
+    "batchSize": 16,
+    "learningRate": 0.001
+  }
+}
+
+### 获取训练状态
+GET {{baseUrl}}/training/status/{{taskId}}
+
+### 取消训练
+POST {{baseUrl}}/training/cancel/{{taskId}}
+
+### 相似性检测
+POST {{baseUrl}}/similarity/detect
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="modelId"
+
+{{modelId}}
+--boundary
+Content-Disposition: form-data; name="image"; filename="test.jpg"
+Content-Type: image/jpeg
+
+< ./test-image.jpg
+--boundary--
+
+### 批量相似性检测
+POST {{baseUrl}}/similarity/batch-detect
+Content-Type: application/json
+
+{
+  "modelId": "{{modelId}}",
+  "images": [
+    {
+      "path": "/path/to/image1.jpg",
+      "name": "测试图像1"
+    },
+    {
+      "path": "/path/to/image2.jpg",
+      "name": "测试图像2"
+    }
+  ]
+}
+
+### 删除模型
+DELETE {{baseUrl}}/models/{{modelId}}
+
+### 上传图像
+POST {{baseUrl}}/upload
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="image"; filename="upload.jpg"
+Content-Type: image/jpeg
+
+< ./upload-image.jpg
+--boundary--

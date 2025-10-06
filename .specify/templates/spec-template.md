@@ -68,11 +68,11 @@ When creating this spec from a user prompt:
 ## Requirements *(mandatory)*
 
 ### Functional Requirements
-- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
-- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
-- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
-- **FR-005**: System MUST [behavior, e.g., "log all security events"]
+- **FR-001**: System MUST train a specialized feature extraction model for Gikyakawa images using transfer learning
+- **FR-002**: System MUST implement data augmentation to prevent overfitting with limited training dataset (200 images)
+- **FR-003**: Users MUST be able to provide images for similarity matching against trained Gikyakawa features
+- **FR-004**: System MUST optimize for M4 chip native performance using Metal Performance Shaders (MPS)
+- **FR-005**: System MUST provide training progress monitoring and early stopping mechanisms
 
 *Example of marking unclear requirements:*
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]

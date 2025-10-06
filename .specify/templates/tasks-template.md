@@ -55,19 +55,19 @@
 - [ ] T007 [P] Integration test auth flow in tests/integration/test_auth.py
 
 ## Phase 3.3: Core Implementation (ONLY after tests are failing)
-- [ ] T008 [P] User model in src/models/user.py
-- [ ] T009 [P] UserService CRUD in src/services/user_service.py
-- [ ] T010 [P] CLI --create-user in src/cli/user_commands.py
-- [ ] T011 POST /api/users endpoint
-- [ ] T012 GET /api/users/{id} endpoint
-- [ ] T013 Input validation
-- [ ] T014 Error handling and logging
+- [ ] T008 [P] Feature extraction model in src/models/feature_extractor.py
+- [ ] T009 [P] Training service with MPS optimization in src/services/training_service.py
+- [ ] T010 [P] CLI for model training in src/cli/training_commands.py
+- [ ] T011 Data augmentation implementation
+- [ ] T012 Similarity matching algorithm
+- [ ] T013 Image preprocessing pipeline
+- [ ] T014 Model saving and loading functionality
 
 ## Phase 3.4: Integration
-- [ ] T015 Connect UserService to DB
-- [ ] T016 Auth middleware
-- [ ] T017 Request/response logging
-- [ ] T018 CORS and security headers
+- [ ] T015 Connect training service to MPS backend
+- [ ] T016 Model validation and checkpointing
+- [ ] T017 Training progress logging and visualization
+- [ ] T018 Early stopping mechanism implementation
 
 ## Phase 3.5: Polish
 - [ ] T019 [P] Unit tests for validation in tests/unit/test_validation.py
@@ -112,7 +112,14 @@ Task: "Integration test auth in tests/integration/test_auth.py"
    - Each story → integration test [P]
    - Quickstart scenarios → validation tasks
 
-4. **Ordering**:
+4. **Constitution Alignment**:
+   - Specialized model construction tasks: feature extraction model, training pipeline
+   - Transfer learning implementation: pre-trained model integration, fine-tuning
+   - Data augmentation tasks: rotation, cropping, color transforms
+   - M4 chip optimization: MPS backend integration, performance optimization
+   - Progressive validation: training monitoring, checkpointing, early stopping
+
+5. **Ordering**:
    - Setup → Tests → Models → Services → Endpoints → Polish
    - Dependencies block parallel execution
 
@@ -125,3 +132,4 @@ Task: "Integration test auth in tests/integration/test_auth.py"
 - [ ] Parallel tasks truly independent
 - [ ] Each task specifies exact file path
 - [ ] No task modifies same file as another [P] task
+- [ ] All constitution principles are addressed through specific tasks

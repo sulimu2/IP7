@@ -47,7 +47,19 @@
 ## Constitution Check
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+**Constitution Principles to Follow:**
+1. **专注专用模型构建 (Focused Specialized Model Construction)**: Ensure design focuses on building a specialized feature extraction model for Gikyakawa images
+2. **迁移学习优化 (Transfer Learning Optimization)**: Apply transfer learning techniques using pre-trained models like ResNet18
+3. **数据增强防护 (Data Augmentation Protection)**: Implement data augmentation to prevent overfitting with limited dataset
+4. **M4芯片原生优化 (M4 Chip Native Optimization)**: Optimize for macOS M4 chip native performance using MPS
+5. **渐进式验证 (Progressive Validation)**: Include training progress monitoring and early stopping mechanisms
+
+**Validation Checklist:**
+- [ ] Design addresses specialized model construction for Gikyakawa images
+- [ ] Transfer learning approach is clearly defined
+- [ ] Data augmentation strategies are included to prevent overfitting
+- [ ] M4 chip optimization and MPS usage are planned
+- [ ] Training validation and monitoring mechanisms are designed
 
 ## Project Structure
 
